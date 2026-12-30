@@ -15,7 +15,7 @@ try {
   const matrix = JSON.parse(content);
 
   // Validate structure
-  const requiredFields = ['platforms', 'features'];
+  const requiredFields = ['agents', 'skillCompatibility'];
   for (const field of requiredFields) {
     if (!matrix[field]) {
       console.error(`❌ Missing required field: ${field}`);
@@ -23,19 +23,19 @@ try {
     }
   }
 
-  // Validate platforms
-  const platforms = Object.keys(matrix.platforms);
-  console.log(`✓ Platforms found: ${platforms.join(', ')}`);
+  // Validate agents
+  const agents = Object.keys(matrix.agents);
+  console.log(`✓ Agents found: ${agents.join(', ')}`);
 
-  // Validate features
-  const features = Object.keys(matrix.features);
-  console.log(`✓ Features found: ${features.length}`);
+  // Validate skill compatibility
+  const skills = Object.keys(matrix.skillCompatibility);
+  console.log(`✓ Skills with compatibility: ${skills.length}`);
 
-  // Check each feature has all platforms
-  for (const [feature, platforms] of Object.entries(matrix.features)) {
-    for (const platform of ['claude-code', 'codex', 'opencode', 'cursor']) {
-      if (!platforms[platform]) {
-        console.warn(`⚠️  Feature "${feature}" missing platform "${platform}"`);
+  // Check each skill has all agents
+  for (const [skill, platforms] of Object.entries(matrix.skillCompatibility)) {
+    for (const agent of agents) {
+      if (!platforms[agent]) {
+        console.warn(`⚠️  Skill "${skill}" missing agent "${agent}"`);
       }
     }
   }

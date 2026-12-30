@@ -165,22 +165,27 @@ for (const arg of args) {
   }
 }
 
-// Check regressions mode
-if (params['check-regressions']) {
-  await checkRegressions();
-}
+async function main() {
+  // Check regressions mode
+  if (params['check-regressions']) {
+    await checkRegressions();
+    return;
+  }
 
-if (!params.skill) {
-  console.error('Usage: node benchmark.mjs --skill=<name> [--iterations=<n>] [--check-regressions]');
-  process.exit(1);
-}
-
-const iterations = parseInt(params.iterations || '5');
-
-benchmarkSkill(params.skill, iterations)
-  .then(formatResults)
-  .catch(e => {
-    console.error('Benchmark error:', e);
+  if (!params.skill) {
+    console.error('Usage: node benchmark.mjs --skill=<name> [--iterations=<n>] [--check-regressions]');
     process.exit(1);
-  });
+  }
+
+  const iterations = parseInt(params.iterations || '5');
+
+  await benchmarkSkill(params.skill, iterations)
+    .then(formatResults)
+    .catch(e => {
+      console.error('Benchmark error:', e);
+      process.exit(1);
+    });
+}
+
+main();
 
