@@ -1,0 +1,26 @@
+{
+  "name": "dev-hub-toolkit",
+  "version": "1.0.0",
+  "description": "A modular toolkit for Claude Code plugin development - skills, instincts, memory, security, and automation patterns.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/run-all.mjs",
+    "test:skill": "node tests/test-skill.mjs",
+    "bench": "node tools/benchmark/benchmark.mjs",
+    "validate": "node scripts/validate-compat.mjs",
+    "lint": "eslint skills/ instincts/ agents/ --fix"
+  },
+  "keywords": [
+    "claude-code",
+    "skills",
+    "instincts",
+    "plugin",
+    "developer-tools",
+    "automation"
+  ],
+  "author": "Claude Opus 4.5",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

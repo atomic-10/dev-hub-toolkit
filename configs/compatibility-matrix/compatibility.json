@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-30",
+  "agents": {
+    "claude-code": {
+      "api": "v1",
+      "features": {
+        "plugin-system": "full",
+        "file-tools": "restricted",
+        "slash-commands": "native",
+        "skills": "native",
+        "instincts": "native",
+        "memory": "persistent",
+        "hooks": "full",
+        "mcp": "supported"
+      },
+      "permissions": ["read", "write", "execute"],
+      "envVars": ["CLAUDE_CODE", "CLAUDE_CONFIG"]
+    },
+    "codex": {
+      "api": "v1",
+      "features": {
+        "plugin-system": "partial",
+        "file-tools": "sandbox",
+        "slash-commands": "limited",
+        "skills": "import",
+        "instincts": "none",
+        "memory": "session",
+        "hooks": "none",
+        "mcp": "experimental"
+      },
+      "permissions": ["read", "write"],
+      "envVars": ["OPENAI_API_KEY", "CODEX_Sandbox"]
+    },
+    "opencode": {
+      "api": "v1",
+      "features": {
+        "plugin-system": "full",
+        "file-tools": "full",
+        "slash-commands": "native",
+        "skills": "native",
+        "instincts": "native",
+        "memory": "persistent",
+        "hooks": "full",
+        "mcp": "supported"
+      },
+      "permissions": ["read", "write", "execute", "network"],
+      "envVars": ["OPENAI_API_KEY", "OPENCODEROOT"]
+    },
+    "cursor": {
+      "api": "v1",
+      "features": {
+        "plugin-system": "partial",
+        "file-tools": "full",
+        "slash-commands": "none",
+        "skills": "import",
+        "instincts": "none",
+        "memory": "project",
+        "hooks": "limited",
+        "mcp": "supported"
+      },
+      "permissions": ["read", "write", "network"],
+      "envVars": ["CURSOR_BACKEND", "AI_TOOLS_ENABLED"]
+    }
+  },
+  "skillCompatibility": {
+    "file-explorer": {
+      "claude-code": "native",
+      "codex": "import",
+      "opencode": "native",
+      "cursor": "import"
+    },
+    "git-ops": {
+      "claude-code": "native",
+      "codex": "partial",
+      "opencode": "native",
+      "cursor": "limited"
+    },
+    "mcp-client": {
+      "claude-code": "native",
+      "codex": "experimental",
+      "opencode": "native",
+      "cursor": "supported"
+    }
+  },
+  "adaptationLayers": {
+    "file-ops": {
+      "source": "sketches/file-ops.ts",
+      "targets": {
+        "codex": "sketches/codex/file-ops-wrapper.ts",
+        "cursor": "sketches/cursor/file-ops-adapter.ts"
+      }
+    }
+  }
+}

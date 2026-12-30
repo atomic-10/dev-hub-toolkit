@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allowed": [
+      "bash",
+      "read",
+      "write",
+      "edit"
+    ],
+    "default": "deny"
+  },
+  "env": {
+    "DEV_HUB_ROOT": "${workspaceDir}",
+    "DEBUG": "false"
+  },
+  "hooks": {
+    "preToolUse": [
+      {
+        "pattern": "\\.md$",
+        "command": "node tools/validate-md.mjs"
+      }
+    ]
+  }
+}
