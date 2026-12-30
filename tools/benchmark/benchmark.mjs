@@ -35,7 +35,9 @@ async function benchmarkSkill(skillName, iterations = 5) {
       let skillResult = null;
       try {
         skillResult = await import(`../skills/${skillName}.mjs`).catch(() => null);
-      } catch {}
+      } catch {
+        // ignore import errors
+      }
       if (!skillResult) {
         try {
           const fs = await import('fs');
@@ -46,7 +48,9 @@ async function benchmarkSkill(skillName, iterations = 5) {
           if (mdFile) {
             skillResult = { content: fs.readFileSync(path.join(skillPath, mdFile), 'utf-8') };
           }
-        } catch {}
+        } catch {
+        // ignore read errors
+      }
       }
       const after = process.memoryUsage();
 
@@ -89,7 +93,7 @@ async function benchmarkSkill(skillName, iterations = 5) {
 }
 
 function formatResults(results) {
-  const { summary, runs } = results;
+  const { summary } = results;
 
   console.log(`\n=== Benchmark: ${results.skill} ===`);
   console.log(`Iteractions: ${results.iterations}`);
@@ -109,6 +113,49 @@ function formatResults(results) {
   }
 }
 
+async function checkRegressions() {
+  const fs = await import('fs');
+  const path = await import('path');
+  const skillsDir = path.join(process.cwd(), 'skills');
+
+  if (!fs.existsSync(skillsDir)) {
+    console.error('Skills directory not found');
+    process.exit(1);
+  }
+
+  const skills = fs.readdirSync(skillsDir).filter(f =>
+    fs.statSync(path.join(skillsDir, f)).isDirectory()
+  );
+
+  let allPassed = true;
+  const allResults = [];
+
+  for (const skill of skills) {
+    try {
+      const results = await benchmarkSkill(skill, 3);
+      allResults.push(results);
+      if (results.regressions.length > 0) {
+        allPassed = false;
+      }
+    } catch (e) {
+      console.error(`Error benchmarking ${skill}:`, e.message);
+      allPassed = false;
+    }
+  }
+
+  console.log('\n=== REGRESSION CHECK SUMMARY ===');
+  console.log(`Skills checked: ${skills.length}`);
+  console.log(`Total regressions: ${allResults.reduce((sum, r) => sum + r.regressions.length, 0)}`);
+
+  if (!allPassed) {
+    console.log('\n⚠️  REGRESSIONS DETECTED');
+    process.exit(1);
+  } else {
+    console.log('\n✓ No regressions detected');
+    process.exit(0);
+  }
+}
+
 const args = process.argv.slice(2);
 const params = {};
 for (const arg of args) {
@@ -118,8 +165,13 @@ for (const arg of args) {
   }
 }
 
+// Check regressions mode
+if (params['check-regressions']) {
+  await checkRegressions();
+}
+
 if (!params.skill) {
-  console.error('Usage: node benchmark.mjs --skill=<name> [--iterations=<n>]');
+  console.error('Usage: node benchmark.mjs --skill=<name> [--iterations=<n>] [--check-regressions]');
   process.exit(1);
 }
 
@@ -131,3 +183,4 @@ benchmarkSkill(params.skill, iterations)
     console.error('Benchmark error:', e);
     process.exit(1);
   });
+

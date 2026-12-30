@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "description": "A modular toolkit for Claude Code plugin development - skills, instincts, memory, security, and automation patterns.",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "node tests/run-all.mjs",
     "test:skill": "node tests/test-skill.mjs",
     "bench": "node tools/benchmark/benchmark.mjs",
     "validate": "node scripts/validate-compat.mjs",
-    "lint": "eslint skills/ instincts/ agents/ --fix"
+    "lint": "eslint tools/benchmark/benchmark.mjs scripts/validate-compat.mjs commands/list-commands.mjs tests/run-all.mjs --fix"
   },
   "keywords": [
     "claude-code",

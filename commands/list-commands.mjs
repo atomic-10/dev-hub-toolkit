@@ -3,10 +3,9 @@ import { readFileSync, readdirSync } from 'fs';
 import { join, resolve } from 'path';
 
 const root = process.cwd();
-const commandsDir = resolve(root, 'commands');
 const skillsDir = resolve(root, 'skills');
 
-function scanDirectory(dir, base = '') {
+function scanDirectory(dir) {
   const results = [];
   if (!dir.includes('node_modules') && !dir.includes('.git')) {
     try {
@@ -14,13 +13,15 @@ function scanDirectory(dir, base = '') {
       for (const entry of entries) {
         const fullPath = join(dir, entry.name);
         if (entry.isDirectory()) {
-          results.push(...scanDirectory(fullPath, base));
+          results.push(...scanDirectory(fullPath));
         } else if (entry.name.endsWith('.md')) {
           const content = readFileSync(fullPath, 'utf-8');
           results.push({ file: fullPath.replace(root, '.'), title: extractTitle(content) });
         }
       }
-    } catch {}
+    } catch {
+      // ignore read errors
+    }
   }
   return results;
 }
