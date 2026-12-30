@@ -1,0 +1,194 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="600" y="40" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#f0f6fc" text-anchor="middle">Dev Hub Toolkit Architecture</text>
+  <text x="600" y="68" font-family="system-ui, sans-serif" font-size="14" fill="#8b949e" text-anchor="middle">Modular AI Agent Plugin Development Toolkit</text>
+
+  <!-- Layer 1: Skills (Auto-Start Chain) -->
+  <g transform="translate(50, 100)">
+    <rect x="0" y="0" width="320" height="340" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="160" y="30" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">🤖 Skills (Auto-Start Chain)</text>
+    <line x1="10" y1="38" x2="310" y2="38" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Skill items -->
+    <g font-family="system-ui, sans-serif" font-size="13" fill="#e6edf3">
+      <circle cx="20" cy="75" r="6" fill="#3fb950"/>
+      <text x="38" y="79">1. idea-analyzer</text>
+      <text x="38" y="96" font-size="11" fill="#8b949e">Clarity/Impact/Feasibility %</text>
+      <text x="38" y="110" font-size="11" fill="#8b949e">Auto clarifying questions</text>
+
+      <circle cx="20" cy="150" r="6" fill="#3fb950"/>
+      <text x="38" y="154">2. code-optimizer</text>
+      <text x="38" y="171" font-size="11" fill="#8b949e">Ponytail/Graphify benchmarked</text>
+      <text x="38" y="185" font-size="11" fill="#8b949e">80-90% code reduction</text>
+
+      <circle cx="20" cy="225" r="6" fill="#3fb950"/>
+      <text x="38" y="229">3. quality-review</text>
+      <text x="38" y="246" font-size="11" fill="#8b949e">4-stage, 100+ patterns</text>
+      <text x="38" y="260" font-size="11" fill="#8b949e">Self-healing, ML-enhanced</text>
+
+      <circle cx="20" cy="300" r="6" fill="#3fb950"/>
+      <text x="38" y="304">4. security-audit</text>
+      <text x="38" y="321" font-size="11" fill="#8b949e">Secrets, injection, perms</text>
+      <text x="38" y="335" font-size="11" fill="#8b949e">Dependency CVE scanning</text>
+    </g>
+  </g>
+
+  <!-- Layer 2: Instincts -->
+  <g transform="translate(410, 100)">
+    <rect x="0" y="0" width="320" height="340" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="160" y="30" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">⚡ Instincts (Performance)</text>
+    <line x1="10" y1="38" x2="310" y2="38" stroke="#30363d" stroke-width="1"/>
+
+    <g font-family="system-ui, sans-serif" font-size="13" fill="#e6edf3">
+      <circle cx="20" cy="75" r="6" fill="#d29922"/>
+      <text x="38" y="79">memory-sync</text>
+      <text x="38" y="96" font-size="11" fill="#8b949e">Proxy-based consistency</text>
+      <text x="38" y="110" font-size="11" fill="#8b949e">Cross-agent memory</text>
+
+      <circle cx="20" cy="150" r="6" fill="#d29922"/>
+      <text x="38" y="154">lazy-load</text>
+      <text x="38" y="171" font-size="11" fill="#8b949e">75% startup improvement</text>
+      <text x="38" y="185" font-size="11" fill="#8b949e">Proxy-based deferral</text>
+
+      <circle cx="20" cy="225" r="6" fill="#d29922"/>
+      <text x="38" y="229">error-helpers</text>
+      <text x="38" y="246" font-size="11" fill="#8b949e">Structured error handling</text>
+      <text x="38" y="260" font-size="11" fill="#8b949e">Recovery patterns</text>
+    </g>
+  </g>
+
+  <!-- Layer 3: Agents & Configs -->
+  <g transform="translate(770, 100)">
+    <rect x="0" y="0" width="380" height="340" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="190" y="30" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">🌐 Agents & Configs</text>
+    <line x1="10" y1="38" x2="370" y2="38" stroke="#30363d" stroke-width="1"/>
+
+    <g font-family="system-ui, sans-serif" font-size="13" fill="#e6edf3">
+      <circle cx="20" cy="75" r="6" fill="#a371f7"/>
+      <text x="38" y="79">cross-compat / agent-bridge</text>
+      <text x="38" y="96" font-size="11" fill="#8b949e">Unified API: CC, Codex, Opencode, Cursor</text>
+      <text x="38" y="110" font-size="11" fill="#8b949e">Auto-adaptation layer</text>
+
+      <circle cx="20" cy="150" r="6" fill="#a371f7"/>
+      <text x="38" y="154">compatibility-matrix</text>
+      <text x="38" y="171" font-size="11" fill="#8b949e">4-platform feature mapping</text>
+      <text x="38" y="185" font-size="11" fill="#8b949e">CI validation suite</text>
+
+      <circle cx="20" cy="225" r="6" fill="#a371f7"/>
+      <text x="38" y="229">versioning / deprecation-policy</text>
+      <text x="38" y="246" font-size="11" fill="#8b949e">SemVer + 6-month deprecation</text>
+      <text x="38" y="260" font-size="11" fill="#8b949e">Automated changelog</text>
+    </g>
+  </g>
+
+  <!-- Layer 4: Tools & Commands -->
+  <g transform="translate(50, 480)">
+    <rect x="0" y="0" width="500" height="280" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="250" y="30" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">🔧 Tools & Commands</text>
+    <line x1="10" y1="38" x2="490" y2="38" stroke="#30363d" stroke-width="1"/>
+
+    <g font-family="system-ui, sans-serif" font-size="13" fill="#e6edf3">
+      <circle cx="20" cy="75" r="6" fill="#f78166"/>
+      <text x="38" y="79">benchmark / performance regression</text>
+      <text x="38" y="96" font-size="11" fill="#8b949e">Load: <500ms, Memory: <50MB, Exec: <100ms</text>
+      <text x="38" y="110" font-size="11" fill="#8b949e">CI-integrated threshold detection</text>
+
+      <circle cx="20" cy="145" r="6" fill="#f78166"/>
+      <text x="38" y="149">list-commands</text>
+      <text x="38" y="166" font-size="11" fill="#8b949e">CLI discovery for all components</text>
+      <text x="38" y="180" font-size="11" fill="#8b949e">Auto-generates from filesystem</text>
+
+      <circle cx="20" cy="215" r="6" fill="#f78166"/>
+      <text x="38" y="219">welcome / onboard-contributor</text>
+      <text x="38" y="236" font-size="11" fill="#8b949e">Auto-label good-first-issues</text>
+      <text x="38" y="250" font-size="11" fill="#8b949e">Mentor matching, CLA automation</text>
+    </g>
+  </g>
+
+  <!-- Layer 5: Testing & CI -->
+  <g transform="translate(590, 480)">
+    <rect x="0" y="0" width="560" height="280" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="280" y="30" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">✅ Testing & CI Pipeline</text>
+    <line x1="10" y1="38" x2="550" y2="38" stroke="#30363d" stroke-width="1"/>
+
+    <g font-family="system-ui, sans-serif" font-size="13" fill="#e6edf3">
+      <!-- Pipeline flow -->
+      <rect x="20" y="65" width="120" height="45" rx="6" fill="#238636" stroke="#2ea043" stroke-width="1"/>
+      <text x="80" y="90" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Test Suite</text>
+      <text x="80" y="105" font-size="10" fill="#d0e7d2" text-anchor="middle">19/19 passing</text>
+
+      <text x="155" y="88" font-size="18" fill="#8b949e">→</text>
+
+      <rect x="175" y="65" width="120" height="45" rx="6" fill="#d29922" stroke="#d29922" stroke-width="1"/>
+      <text x="235" y="90" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Benchmarks</text>
+      <text x="235" y="105" font-size="10" fill="#fff5d0" text-anchor="middle">0 regressions</text>
+
+      <text x="310" y="88" font-size="18" fill="#8b949e">→</text>
+
+      <rect x="330" y="65" width="140" height="45" rx="6" fill="#a371f7" stroke="#a371f7" stroke-width="1"/>
+      <text x="400" y="90" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Compat Validate</text>
+      <text x="400" y="105" font-size="10" fill="#e8ddfa" text-anchor="middle">4 platforms</text>
+
+      <text x="485" y="88" font-size="18" fill="#8b949e">→</text>
+
+      <rect x="505" y="65" width="120" height="45" rx="6" fill="#f85149" stroke="#f85149" stroke-width="1"/>
+      <text x="565" y="90" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Security Audit</text>
+      <text x="565" y="105" font-size="10" fill="#ffdcd7" text-anchor="middle">Skill patterns</text>
+
+      <!-- Test details -->
+      <text x="20" y="150" font-size="13" font-weight="600" fill="#f0f6fc">Test Coverage:</text>
+      <text x="20" y="175" font-size="12" fill="#8b949e">• Directory structure validation</text>
+      <text x="20" y="195" font-size="12" fill="#8b949e">• Skills: welcome, security-audit, quality-review, idea-analyzer, code-optimizer</text>
+      <text x="20" y="215" font-size="12" fill="#8b949e">• Instincts: memory-sync, lazy-load, error-helpers</text>
+      <text x="20" y="235" font-size="12" fill="#8b949e">• Agents: cross-compat agent-bridge</text>
+      <text x="20" y="255" font-size="12" fill="#8b949e">• Configs: compatibility-matrix, versioning</text>
+      <text x="20" y="275" font-size="12" fill="#8b949e">• Tools: benchmark regression detection</text>
+    </g>
+  </g>
+
+  <!-- Bottom: Auto-Start Flow -->
+  <g transform="translate(50, 600)">
+    <rect x="0" y="0" width="1100" height="160" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="550" y="30" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">🔄 Auto-Start Skill Chain (Zero-Config, Runs Every Session)</text>
+    <line x1="10" y1="38" x2="1090" y2="38" stroke="#30363d" stroke-width="1"/>
+
+    <g font-family="system-ui, sans-serif" font-size="13" fill="#e6edf3">
+      <!-- Flow boxes -->
+      <rect x="50" y="65" width="220" height="80" rx="8" fill="#238636" stroke="#2ea043" stroke-width="2"/>
+      <text x="160" y="90" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">1. idea-analyzer</text>
+      <text x="160" y="115" font-size="11" fill="#d0e7d2" text-anchor="middle">Scores intent (clarity/impact/feasibility)</text>
+      <text x="160" y="130" font-size="11" fill="#d0e7d2" text-anchor="middle">Asks questions if score < 80%</text>
+
+      <text x="285" y="105" font-size="24" fill="#8b949e">→</text>
+
+      <rect x="310" y="65" width="220" height="80" rx="8" fill="#d29922" stroke="#d29922" stroke-width="2"/>
+      <text x="420" y="90" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">2. code-optimizer</text>
+      <text x="420" y="115" font-size="11" fill="#fff5d0" text-anchor="middle">Enforces ponytail/graphify style</text>
+      <text x="420" y="130" font-size="11" fill="#fff5d0" text-anchor="middle">Target: 3-8 lines, 80-90% reduction</text>
+
+      <text x="545" y="105" font-size="24" fill="#8b949e">→</text>
+
+      <rect x="570" y="65" width="220" height="80" rx="8" fill="#a371f7" stroke="#a371f7" stroke-width="2"/>
+      <text x="680" y="90" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">3. quality-review</text>
+      <text x="680" y="115" font-size="11" fill="#e8ddfa" text-anchor="middle">4-stage, 100+ bug patterns</text>
+      <text x="680" y="130" font-size="11" fill="#e8ddfa" text-anchor="middle">Self-healing, 85% auto-fix</text>
+
+      <text x="805" y="105" font-size="24" fill="#8b949e">→</text>
+
+      <rect x="830" y="65" width="220" height="80" rx="8" fill="#f85149" stroke="#f85149" stroke-width="2"/>
+      <text x="940" y="90" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">4. security-audit</text>
+      <text x="940" y="115" font-size="11" fill="#ffdcd7" text-anchor="middle">Secrets, injection, perms</text>
+      <text x="940" y="130" font-size="11" fill="#ffdcd7" text-anchor="middle">Dependency CVE scanning</text>
+    </g>
+  </g>
+
+  <!-- Footer metrics -->
+  <g transform="translate(50, 770)">
+    <text x="550" y="0" font-family="system-ui, sans-serif" font-size="12" fill="#8b949e" text-anchor="middle">
+      <tspan fill="#3fb950">●</tspan> Skills  <tspan fill="#d29922">●</tspan> Instincts  <tspan fill="#a371f7">●</tspan> Agents/Configs  <tspan fill="#f78166">●</tspan> Tools  <tspan fill="#2ea043">●</tspan> CI Pipeline
+    </text>
+  </g>
+</svg>
