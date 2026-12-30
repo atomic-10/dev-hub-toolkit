@@ -9,7 +9,7 @@
     "test:skill": "node tests/test-skill.mjs",
     "bench": "node tools/benchmark/benchmark.mjs",
     "validate": "node scripts/validate-compat.mjs",
-    "lint": "eslint tools/benchmark/benchmark.mjs scripts/validate-compat.mjs commands/list-commands.mjs tests/run-all.mjs --fix"
+    "lint": "eslint . --ext .mjs,.js --fix"
   },
   "keywords": [
     "claude-code",

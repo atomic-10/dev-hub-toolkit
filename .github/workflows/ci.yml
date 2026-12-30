@@ -28,7 +28,7 @@ jobs:
         run: npm test
 
       - name: Run linting
-        run: npm run lint
+        run: npm run lint --if-present
 
   benchmark:
     name: Performance Benchmarks
@@ -73,7 +73,7 @@ jobs:
         run: npm ci
 
       - name: Validate compatibility matrix
-        run: npm run validate
+        run: node scripts/validate-compat.mjs
 
   security:
     name: Security Audit
