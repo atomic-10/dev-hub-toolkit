@@ -56,6 +56,8 @@
 | Code quality & bug detection | `skills/quality-review/` | ✅ |
 | Intent analysis & planning | `skills/idea-analyzer/` | ✅ |
 | Code volume optimization | `skills/code-optimizer/` | ✅ |
+| Release gate before publish | `skills/release-gate/` | ✅ |
+| Minimal bug reproduction | `skills/bug-repro/` | ✅ |
 
 ---
 
@@ -183,6 +185,10 @@ These skills run **automatically in every new session** — zero configuration n
 2. code-optimizer    → Enforces minimal, ponytail/graphify style
 3. quality-review    → Reviews, finds bugs, tests, fixes, reports
 4. security-audit    → Scans for secrets, injection, permissions
+
+On demand (not in the chain):
+- release-gate      → Single deterministic gate before publish/package
+- bug-repro         → Bug report → minimal failing test
 ```
 
 ### How It Works
